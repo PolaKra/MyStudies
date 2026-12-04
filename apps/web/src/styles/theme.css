@@ -2,20 +2,20 @@
 @theme {
   /* Dodawanie kolorów */
   /* --color-*: initial; wymusza tylko kolory zdefiniowane ręcznie, zalecane na późniejszych etapach implementacji */
-  --color-primary: #2851f7;
-  --color-primary-hover: #1f40d1;
-  --color-on-primary: #ffffff;
-  --color-background: #f5f6fa;
-  --color-surface: #ffffff;
-  --color-text: #1b1d24;
-  --color-text-muted: #6b7080;
-  --color-border: #d9dce5;
-  --color-danger: #d93025;
+  --color-primary: #1A1A1A;
+  --color-primary-hover: #333333;
+  --color-on-primary: #FFFFFF;
+  --color-background: #FFFFFF;
+  --color-surface: #F4F4F5;
+  --color-text: #1A1A1A;
+  --color-text-muted: #696971;
+  --color-border: #E4E4E7;
+  --color-danger: #D0364A;
 
   /* Dodawanie fontów */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif; /* główny font */
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif; /* główny font */
 
-  /* Dodawanie tekstu */
+/* Dodawanie tekstu */
   --text-h1: 2.5rem; /* 40px */
   --text-h1--line-heigth: 1.2; /* 120% */
   --text-h1--font-weight: 700;
