@@ -1,3 +1,5 @@
 @theme {
-    /* zmienne */
+  --radius-card: 16px;
+  --shadow-card: 0 4px 16px 0 rgb(0 0 0 / 0.08);
+  --container-app: 1280px;
 }
