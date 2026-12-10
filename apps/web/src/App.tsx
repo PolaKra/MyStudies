@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ComponentsGallery } from './components/ComponentsGallery'
+import { TokensGallery } from './components/TokensGallery'
 import { Button } from './components/ui/Button'
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
       <Button size='lg' className='w-full'>
         Kup teraz
       </Button>
+      <TokensGallery />
       <ComponentsGallery />
     </main>
   )
