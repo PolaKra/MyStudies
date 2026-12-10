@@ -11,15 +11,23 @@ type ButtonProps = ComponentProps<'button'> & {
 // Klasy wspólne dla wszystkich wariantów
 const base =
   'inline-flex items-center justify-center gap-2 rounded-lg text-label-button transition-colors ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
-  'disabled:cursor-not-allowed disabled:opacity-50'
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus ' +
+  'disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-none'
+
+const overlay =
+  'hover:bg-linear-to-r hover:from-state-hover hover:to-state-hover ' +
+  'active:bg-linear-to-r active:from-state-pressed active:to-state-pressed'
+
+const overlayInverse =
+  'hover:bg-linear-to-r hover:from-state-hover-inverse hover:to-state-hover-inverse ' +
+  'active:bg-linear-to-r active:from-state-pressed-inverse active:to-state-pressed-inverse'
 
 // Warianty z Figmy (Variant = Primary/Secondary)
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
-  secondary: 'border border-primary text-primary hover:bg-primary/10',
-  ghost: 'text-primary hover:bg-primary/10',
-  danger: 'bg-danger text-on-primary hover:bg-danger/90',
+  primary: `bg-bg-inverse text-content-inverse ${overlayInverse}`,
+  secondary: `border border-content-primary text-content-primary ${overlay}`,
+  ghost: `text-content-primary ${overlay}`,
+  danger: `bg-event-red text-content-inverse ${overlayInverse}`,
 }
 
 // Rozmiary z Figmy (Size = Small/Medium/Large)
