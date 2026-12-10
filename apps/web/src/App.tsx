@@ -5,20 +5,15 @@ function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <main className='flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-8 text-text'>
+    <main className='flex min-h-screen flex-col items-center justify-center gap-6 bg-bg-default p-8 text-content-primary'>
       <div className='text-center'>
         <h1 className='text-title-page'>Get started</h1>
-        <p className='mt-2 text-body text-text-muted'>
-          Edit <code className='rounded bg-surface px-1 text-caption'>src/App.tsx</code> and save to test Hot Reload
+        <p className='mt-2 text-body text-content-tertiary'>
+          Edit <code className='rounded bg-bg-muted px-1 text-caption'>src/App.tsx</code> and save to test Hot Reload
         </p>
       </div>
-      <button
-        type='button'
-        className='rounded-lg bg-primary px-4 py-2 text-label-button text-on-primary shadow hover:bg-primary-hover'
-        onClick={() => setCount((c) => c + 1)}
-      >
-        Count is {count}
-      </button>
+
+      <Button onClick={() => setCount((c) => c + 1)}>Count is {count}</Button>
 
       <Button onClick={() => { console.log("testing") }}>Zapisz</Button>
       <Button variant='secondary'>Anuluj</Button>

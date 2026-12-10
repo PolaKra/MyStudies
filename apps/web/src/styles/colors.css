@@ -45,13 +45,4 @@
   --color-nav-notes: #DC9872;
   --color-nav-settings: #696E81;
 
-  --color-primary: var(--color-bg-inverse);
-  --color-primary-hover: #333333;
-  --color-on-primary: var(--color-content-inverse);
-  --color-background: var(--color-bg-default);
-  --color-surface: var(--color-bg-muted);
-  --color-text: var(--color-content-primary);
-  --color-text-muted: var(--color-content-tertiary);
-  --color-border: var(--color-border-default);
-  --color-danger: #D0364A;
 }
