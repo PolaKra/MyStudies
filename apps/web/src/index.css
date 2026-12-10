@@ -1,10 +1,5 @@
 @import "tailwindcss";
-@import "./styles/theme.css";
-
-
-/* Jeżeli chcemy ustawić styl (tło i kolor tekstu) dla całej strony */
-@layer base {
-    body {
-        
-    }
-}
+@import "./styles/colors.css";
+@import "./styles/typography.css";
+@import "./styles/effects.css";
+@import "./styles/base.css";
