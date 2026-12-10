@@ -1,3 +1,55 @@
 @theme {
-    /* zmienne */
+  /* Font */
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Title/Page – Bold 20/28 */
+  --text-title-page: 1.25rem;
+  --text-title-page--line-height: 1.4;
+  --text-title-page--font-weight: 700;
+
+  /* Title/Date number – Bold 18/24 */
+  --text-title-date: 1.125rem;
+  --text-title-date--line-height: 1.333;
+  --text-title-date--font-weight: 700;
+
+  /* Label/Button – SemiBold 14/20 */
+  --text-label-button: 0.875rem;
+  --text-label-button--line-height: 1.43;
+  --text-label-button--font-weight: 600;
+
+  /* Body/Default – Medium 14/20 */
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.43;
+  --text-body--font-weight: 500;
+
+  /* Body/Strong – Bold 14/20 */
+  --text-body-strong: 0.875rem;
+  --text-body-strong--line-height: 1.43;
+  --text-body-strong--font-weight: 700;
+
+  /* Event/Time – Bold 12/16 */
+  --text-event-time: 0.75rem;
+  --text-event-time--line-height: 1.333;
+  --text-event-time--font-weight: 700;
+
+  /* Caption/Default – Medium 12/16 */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.333;
+  --text-caption--font-weight: 500;
+
+  /* Label/Chip – Bold 12/16 */
+  --text-label-chip: 0.75rem;
+  --text-label-chip--line-height: 1.333;
+  --text-label-chip--font-weight: 700;
+
+  /* Caption/Key – SemiBold 10/12 */
+  --text-caption-key: 0.625rem;
+  --text-caption-key--line-height: 1.2;
+  --text-caption-key--font-weight: 600;
+
+  /* Brand/Logotype – ExtraBold 20/24, -3% */
+  --text-logo: 1.25rem;
+  --text-logo--line-height: 1.2;
+  --text-logo--font-weight: 800;
+  --text-logo--letter-spacing: -0.03em;
 }

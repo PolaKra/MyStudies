@@ -7,14 +7,14 @@ function App() {
   return (
     <main className='flex min-h-screen flex-col items-center justify-center gap-6 bg-background p-8 text-text'>
       <div className='text-center'>
-        <h1 className='text-4xl font-bold'>Get started</h1>
-        <p className='mt-2 text-text-muted'>
-          Edit <code className='rounded bg-surface px-1'>src/App.tsx</code> and save to test Hot Reload
+        <h1 className='text-title-page'>Get started</h1>
+        <p className='mt-2 text-body text-text-muted'>
+          Edit <code className='rounded bg-surface px-1 text-caption'>src/App.tsx</code> and save to test Hot Reload
         </p>
       </div>
       <button
         type='button'
-        className='rounded-lg bg-primary px-4 py-2 font-semibold text-on-primary shadow hover:bg-primary-hover font-display'
+        className='rounded-lg bg-primary px-4 py-2 text-label-button text-on-primary shadow hover:bg-primary-hover'
         onClick={() => setCount((c) => c + 1)}
       >
         Count is {count}
