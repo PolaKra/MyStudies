@@ -10,7 +10,7 @@ type ButtonProps = ComponentProps<'button'> & {
 
 // Klasy wspólne dla wszystkich wariantów
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors ' +
+  'inline-flex items-center justify-center gap-2 rounded-lg text-label-button transition-colors ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ' +
   'disabled:cursor-not-allowed disabled:opacity-50'
 
@@ -24,9 +24,9 @@ const variants: Record<Variant, string> = {
 
 // Rozmiary z Figmy (Size = Small/Medium/Large)
 const sizes: Record<Size, string> = {
-  sm: 'h-8 px-3 text-sm',
-  md: 'h-10 px-4 text-base',
-  lg: 'h-12 px-6 text-lg',
+  sm: 'h-8 px-3',
+  md: 'h-10 px-4',
+  lg: 'h-12 px-6',
 }
 
 export function Button({
