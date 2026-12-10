@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ComponentsGallery } from './components/ComponentsGallery'
 import { Button } from './components/ui/Button'
 
 function App() {
@@ -9,17 +10,31 @@ function App() {
       <div className='text-center'>
         <h1 className='text-title-page'>Get started</h1>
         <p className='mt-2 text-body text-content-tertiary'>
-          Edit <code className='rounded bg-bg-muted px-1 text-caption'>src/App.tsx</code> and save to test Hot Reload
+          Edit <code className='rounded bg-bg-muted px-1 text-caption'>src/App.tsx</code> and save
+          to test Hot Reload
         </p>
       </div>
 
       <Button onClick={() => setCount((c) => c + 1)}>Count is {count}</Button>
 
-      <Button onClick={() => { console.log("testing") }}>Zapisz</Button>
+      <Button
+        onClick={() => {
+          console.log('testing')
+        }}
+      >
+        Zapisz
+      </Button>
       <Button variant='secondary'>Anuluj</Button>
-      <Button variant='ghost' size='sm'>Więcej</Button>
-      <Button variant='danger' disabled>Usuń</Button>
-      <Button size='lg' className='w-full'>Kup teraz</Button>
+      <Button variant='ghost' size='sm'>
+        Więcej
+      </Button>
+      <Button variant='danger' disabled>
+        Usuń
+      </Button>
+      <Button size='lg' className='w-full'>
+        Kup teraz
+      </Button>
+      <ComponentsGallery />
     </main>
   )
 }

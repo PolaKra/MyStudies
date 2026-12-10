@@ -2,47 +2,46 @@
 @theme {
   /* --color-*: initial; wymusza tylko kolory zdefiniowane ręcznie, zalecane na późniejszych etapach implementacji */
 
-  --color-content-primary: #1A1A1A;
-  --color-content-secondary: #52525B;
-  --color-content-tertiary: #71717A;
-  --color-content-muted: #A1A1AA;
-  --color-content-inverse: #FFFFFF;
+  --color-content-primary: #1a1a1a;
+  --color-content-secondary: #52525b;
+  --color-content-tertiary: #71717a;
+  --color-content-muted: #a1a1aa;
+  --color-content-inverse: #ffffff;
 
-  --color-bg-default: #FFFFFF;
-  --color-bg-subtle: #FAFAFA;
-  --color-bg-muted: #F4F4F5;
-  --color-bg-inverse: #1A1A1A;
+  --color-bg-default: #ffffff;
+  --color-bg-subtle: #fafafa;
+  --color-bg-muted: #f4f4f5;
+  --color-bg-inverse: #1a1a1a;
   --color-bg-weekend-tint: #00000008;
 
-  --color-border-default: #E4E4E7;
-  --color-border-subtle: #F4F4F5;
-  --color-border-focus: #1A1A1A;
+  --color-border-default: #e4e4e7;
+  --color-border-subtle: #f4f4f5;
+  --color-border-focus: #1a1a1a;
 
-  --color-chip-tag-bg: #50C0E8;
-  --color-chip-tag-text: #FFFFFF;
-  --color-chip-type-bg: #F36876;
-  --color-chip-type-text: #FFFFFF;
+  --color-chip-tag-bg: #50c0e8;
+  --color-chip-tag-text: #ffffff;
+  --color-chip-type-bg: #f36876;
+  --color-chip-type-text: #ffffff;
 
-  --color-state-hover: #0000000F;
-  --color-state-pressed: #0000001A;
-  --color-state-hover-inverse: #FFFFFF1F;
-  --color-state-pressed-inverse: #FFFFFF33;
+  --color-state-hover: #0000000f;
+  --color-state-pressed: #0000001a;
+  --color-state-hover-inverse: #ffffff1f;
+  --color-state-pressed-inverse: #ffffff33;
 
-  --color-event-red: #F36876;
-  --color-event-yellow: #FFCE56;
-  --color-event-blue: #50C0E8;
-  --color-event-green: #A0D467;
-  --color-event-purple: #AC92ED;
-  --color-event-teal: #48CFAF;
-  --color-event-pink: #EB87BF;
-  --color-event-lime: #ACE867;
-  --color-event-orange: #E8A167;
+  --color-event-red: #f36876;
+  --color-event-yellow: #ffce56;
+  --color-event-blue: #50c0e8;
+  --color-event-green: #a0d467;
+  --color-event-purple: #ac92ed;
+  --color-event-teal: #48cfaf;
+  --color-event-pink: #eb87bf;
+  --color-event-lime: #ace867;
+  --color-event-orange: #e8a167;
 
-  --color-nav-calendar: #7277DC;
-  --color-nav-subjects: #C972DC;
-  --color-nav-grades: #31C456;
-  --color-nav-tasks: #DC728D;
-  --color-nav-notes: #DC9872;
-  --color-nav-settings: #696E81;
-
+  --color-nav-calendar: #7277dc;
+  --color-nav-subjects: #c972dc;
+  --color-nav-grades: #31c456;
+  --color-nav-tasks: #dc728d;
+  --color-nav-notes: #dc9872;
+  --color-nav-settings: #696e81;
 }
