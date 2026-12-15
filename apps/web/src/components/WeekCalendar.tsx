@@ -40,9 +40,7 @@ export function WeekCalendar({
         onViewChange={onViewChange}
         onNewEvent={onNewEvent}
       />
-      {events.length === 0 && (
-        <p className='px-5 pb-2 text-body text-content-tertiary'>Brak wydarzeń w tym tygodniu</p>
-      )}
+      
       <WeekGrid
         weekStart={weekStart}
         events={events}
