@@ -1,5 +1,12 @@
 import { CalendarDays, FlaskConical, Languages, ListTodo, Presentation, Users } from 'lucide-react'
-import { type ReactNode, useEffect, useRef } from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { formatTime, toDateKey, toMinutes, weekDays } from '../lib/dates'
 import type { CalendarEvent, EventKind } from '../types'
 import { EventCard } from './ui/EventCard'
@@ -21,6 +28,66 @@ const kindIcons: Record<EventKind, ReactNode> = {
 function offset(minutes: number) {
   const clamped = Math.min(Math.max(minutes, FIRST_HOUR * 60), LAST_HOUR * 60)
   return ((clamped - FIRST_HOUR * 60) / 60) * HOUR_PX
+}
+
+const LAST_FIT_LEVEL = 3
+
+type GridEventCardProps = {
+  event: CalendarEvent
+  selected: boolean
+  cutTop: boolean
+  cutBottom: boolean
+  style: CSSProperties
+  onSelect: () => void
+}
+
+function GridEventCard({
+  event,
+  selected,
+  cutTop,
+  cutBottom,
+  style,
+  onSelect,
+}: GridEventCardProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState({ level: 0, size: '' })
+
+  useLayoutEffect(() => {
+    const wrapper = ref.current
+    if (!wrapper) return
+    const observer = new ResizeObserver(([entry]) => {
+      const size = `${Math.round(entry.contentRect.width)}x${Math.round(entry.contentRect.height)}`
+      setFit((f) => (f.size === size ? f : { level: 0, size }))
+    })
+    observer.observe(wrapper)
+    return () => observer.disconnect()
+  }, [])
+
+  useLayoutEffect(() => {
+    const card = ref.current?.firstElementChild
+    if (card && fit.level < LAST_FIT_LEVEL && card.scrollHeight > card.clientHeight + 1) {
+      setFit((f) => ({ ...f, level: f.level + 1 }))
+    }
+  }, [fit])
+
+  return (
+    <div ref={ref} className='absolute inset-x-1 z-10' style={style}>
+      <EventCard
+        className={`size-full ${cutTop ? 'rounded-t-none!' : ''} ${cutBottom ? 'rounded-b-none!' : ''}`}
+        title={event.title}
+        time={
+          fit.level >= 3
+            ? formatTime(event.start)
+            : `${formatTime(event.start)}–${formatTime(event.end)}`
+        }
+        location={fit.level >= 1 ? undefined : event.location}
+        icon={fit.level >= 2 ? undefined : kindIcons[event.kind]}
+        color={event.color}
+        selected={selected}
+        onClick={onSelect}
+      />
+    </div>
+  )
 }
 
 type WeekGridProps = {
@@ -45,7 +112,6 @@ export function WeekGrid({ weekStart, events, today, selectedId, onSelectEvent }
 
   return (
     <div ref={scrollRef} className='min-h-0 flex-1 overflow-auto'>
-      {/* Nagłówek z dniami – przyklejony do góry */}
       <div className='sticky top-0 z-20 flex min-w-fit border-b border-border-default bg-bg-default'>
         <div className='w-15 shrink-0' />
         {days.map((day, i) => {
@@ -74,7 +140,6 @@ export function WeekGrid({ weekStart, events, today, selectedId, onSelectEvent }
       </div>
 
       <div className='relative flex min-w-fit'>
-        {/* Kolumna z godzinami */}
         <div className='relative w-15 shrink-0'>
           {hours.slice(1).map((h) => (
             <span
@@ -87,7 +152,6 @@ export function WeekGrid({ weekStart, events, today, selectedId, onSelectEvent }
           ))}
         </div>
 
-        {/* Kolumny dni */}
         {days.map((day, i) => {
           const key = toDateKey(day)
           const dayEvents = events.filter((e) => e.date === key)
@@ -105,30 +169,26 @@ export function WeekGrid({ weekStart, events, today, selectedId, onSelectEvent }
               ))}
 
               {dayEvents.map((event) => {
-                const top = offset(toMinutes(event.start))
-                const height = offset(toMinutes(event.end)) - top
-                // EventCard ma w sobie `relative`, więc pozycjonujemy go przez otoczkę
+                const start = toMinutes(event.start)
+                const end = toMinutes(event.end) > start ? toMinutes(event.end) : LAST_HOUR * 60
+                const cutTop = start < FIRST_HOUR * 60
+                const cutBottom = toMinutes(event.end) <= start
+                const top = offset(start) + (cutTop ? 0 : 1)
+                const bottom = offset(end) - (cutBottom ? 0 : 1)
+                if (bottom <= top) return null
                 return (
-                  <div
+                  <GridEventCard
                     key={event.id}
-                    className='absolute inset-x-1 z-10'
-                    style={{ top: top + 1, height: height - 2 }}
-                  >
-                    <EventCard
-                      className='size-full'
-                      title={event.title}
-                      time={`${formatTime(event.start)}–${formatTime(event.end)}`}
-                      location={event.location}
-                      icon={kindIcons[event.kind]}
-                      color={event.color}
-                      selected={event.id === selectedId}
-                      onClick={() => onSelectEvent(event.id)}
-                    />
-                  </div>
+                    event={event}
+                    selected={event.id === selectedId}
+                    cutTop={cutTop}
+                    cutBottom={cutBottom}
+                    style={{ top, height: bottom - top }}
+                    onSelect={() => onSelectEvent(event.id)}
+                  />
                 )
               })}
 
-              {/* Linia „teraz” */}
               {isToday && nowMinutes >= FIRST_HOUR * 60 && (
                 <div
                   className='pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-bg-inverse'
