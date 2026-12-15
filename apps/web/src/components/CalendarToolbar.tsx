@@ -43,7 +43,7 @@ export function CalendarToolbar({
 
       {/* Dziś + nawigacja tygodni */}
       <div className='flex items-center gap-2'>
-        <Button variant='ghost' size='sm' className='bg-bg-muted' onClick={onToday}>
+        <Button variant='ghost' size='sm' className='h-9! bg-bg-muted' onClick={onToday}>
           Today
         </Button>
         <div className='flex h-9 items-center gap-0.5 rounded-card bg-bg-muted px-1'>
@@ -55,7 +55,7 @@ export function CalendarToolbar({
 
       {/* Widok + nowe wydarzenie */}
       <div className='flex min-w-fit flex-1 items-center justify-end gap-2.5'>
-        <div className='flex items-center gap-0.5 rounded-card bg-bg-muted p-1'>
+        <div className='flex h-9 items-center gap-0.5 rounded-card bg-bg-muted px-px'>
           {views.map((v) => (
             <Segment
               key={v.value}
@@ -66,7 +66,7 @@ export function CalendarToolbar({
             </Segment>
           ))}
         </div>
-        <Button size='sm' onClick={onNewEvent}>
+        <Button size='sm' className='h-9!' onClick={onNewEvent}>
           <Plus className='size-4.5' aria-hidden />
           New event
         </Button>
