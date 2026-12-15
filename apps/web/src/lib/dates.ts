@@ -1,0 +1,56 @@
+// Małe pomocnicze funkcje do dat
+
+// Date -> 'YYYY-MM-DD' (czas lokalny)
+export function toDateKey(date: Date): string {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+export function addDays(date: Date, days: number): Date {
+  const next = new Date(date)
+  next.setDate(next.getDate() + days)
+  return next
+}
+
+// Poniedziałek tygodnia
+export function startOfWeek(date: Date): Date {
+  const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate())
+  const day = (monday.getDay() + 6) % 7 // pon = 0 ... niedz = 6
+  return addDays(monday, -day)
+}
+
+// 7 dni tygodnia od poniedziałku
+export function weekDays(weekStart: Date): Date[] {
+  return Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
+}
+
+// Numer tygodnia ISO (W46 itd.)
+export function isoWeek(date: Date): number {
+  const thursday = addDays(startOfWeek(date), 3)
+  const firstThursday = addDays(startOfWeek(new Date(thursday.getFullYear(), 0, 4)), 3)
+  return 1 + Math.round((thursday.getTime() - firstThursday.getTime()) / (7 * 24 * 3600 * 1000))
+}
+
+// 'HH:MM' -> minuty od północy
+export function toMinutes(time: string): number {
+  const [h, m] = time.split(':').map(Number)
+  return h * 60 + m
+}
+
+// '08:30' -> '8:30'
+export function formatTime(time: string): string {
+  return time.replace(/^0/, '')
+}
+
+const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short' })
+
+// 'Nov 9 – 15' albo 'Nov 30 – Dec 6'
+export function formatWeekRange(weekStart: Date): string {
+  const end = addDays(weekStart, 6)
+  const sameMonth = weekStart.getMonth() === end.getMonth()
+  return sameMonth
+    ? `${month(weekStart)} ${weekStart.getDate()} – ${end.getDate()}`
+    : `${month(weekStart)} ${weekStart.getDate()} – ${month(end)} ${end.getDate()}`
+}
