@@ -37,10 +37,9 @@ export function WeekGrid({ weekStart, events, today, selectedId, onSelectEvent }
   const todayKey = toDateKey(today)
   const nowMinutes = today.getHours() * 60 + today.getMinutes()
 
-  // Na starcie przewiń tak, żeby było widać 8:00
   useEffect(() => {
     if (scrollRef.current) {
-      scrollRef.current.scrollTop = offset(8 * 60) - 24
+      scrollRef.current.scrollTop = offset(7 * 60 + 30)
     }
   }, [])
 
