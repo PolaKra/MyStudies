@@ -5,9 +5,12 @@ import { IconButtonDemo } from './demos/IconButtonDemo'
 import { NavItemDemo } from './demos/NavItemDemo'
 import { PickerOptionDemo } from './demos/PickerOptionDemo'
 import { SegmentDemo } from './demos/SegmentDemo'
+import { SidebarDemo } from './demos/SidebarDemo'
 import { TagChipDemo } from './demos/TagChipDemo'
 import { TextareaFieldDemo } from './demos/TextareaFieldDemo'
 import { TextFieldDemo } from './demos/TextFieldDemo'
+import { TopBarDemo } from './demos/TopBarDemo'
+import { WeekCalendarDemo } from './demos/WeekCalendarDemo'
 
 export function ComponentsGallery() {
   return (
@@ -41,6 +44,15 @@ export function ComponentsGallery() {
 
       <h2>Event card</h2>
       <EventCardDemo />
+
+      <h2>Sidebar</h2>
+      <SidebarDemo />
+
+      <h2>Top bar</h2>
+      <TopBarDemo />
+
+      <h2>Week calendar</h2>
+      <WeekCalendarDemo />
     </section>
   )
 }
