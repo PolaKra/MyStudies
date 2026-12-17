@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CalendarScreen } from './screens/CalendarScreen'
 import { DetailsScreen } from './screens/DetailsScreen'
 import { GalleryScreen } from './screens/GalleryScreen'
+import { AddEventScreen } from './screens/AddEventScreen'
 import type { Screen } from './types'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
       {screen === 'calendar' && <CalendarScreen {...screenProps} />}
       {screen === 'details' && <DetailsScreen {...screenProps} />}
       {screen === 'gallery' && <GalleryScreen />}
+      {screen === 'add-event' && <AddEventScreen {...screenProps} />}
     </>
   )
 }

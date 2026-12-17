@@ -41,7 +41,7 @@ export function CalendarScreen({ selectedId, onNavigate }: ScreenProps) {
           onNextWeek={() => setWeekStart((w) => addDays(w, 7))}
           onToday={() => setWeekStart(startOfWeek(new Date()))}
           onViewChange={setView}
-          onNewEvent={() => console.log('new event')}
+          onNewEvent={() => onNavigate('add-event')}
           onSelectEvent={(id) => onNavigate('details', id)}
         />
       </main>

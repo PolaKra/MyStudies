@@ -33,7 +33,7 @@ export type CalendarEvent = {
 
 export type CalendarView = 'day' | 'week' | 'month'
 
-export type Screen = 'calendar' | 'details' | 'gallery'
+export type Screen = 'calendar' | 'details' | 'gallery' | 'add-event'
 
 export type ScreenProps = {
   selectedId: string | null
