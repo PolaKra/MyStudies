@@ -40,7 +40,7 @@ export function WeekCalendar({
         onViewChange={onViewChange}
         onNewEvent={onNewEvent}
       />
-      
+
       <WeekGrid
         weekStart={weekStart}
         events={events}

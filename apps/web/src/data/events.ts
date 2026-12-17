@@ -174,7 +174,7 @@ export const events: CalendarEvent[] = [
     color: 'orange',
     kind: 'task',
   },
-    {
+  {
     id: 'e18',
     title: 'Nocna sesja nauki',
     date: '2026-12-18',
