@@ -16,12 +16,40 @@ export function AddEventScreen({ onNavigate }: ScreenProps) {
         className='flex flex-col gap-3 rounded-xl border border-gray-200 bg-white p-6 shadow-sm'
       >
         <h1 className='text-lg font-semibold'>Add event</h1>
-        <input name='title' placeholder='Title' required className='rounded-lg border border-gray-200 px-3 py-2' />
-        <input name='date' type='date' required className='rounded-lg border border-gray-200 px-3 py-2' />
-        <input name='start' type='time' required className='rounded-lg border border-gray-200 px-3 py-2' />
-        <input name='end' type='time' required className='rounded-lg border border-gray-200 px-3 py-2' />
-        <input name='location' placeholder='Location' className='rounded-lg border border-gray-200 px-3 py-2' />
-        <input name='kind' placeholder='Type' className='rounded-lg border border-gray-200 px-3 py-2' />
+        <input
+          name='title'
+          placeholder='Title'
+          required
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
+        <input
+          name='date'
+          type='date'
+          required
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
+        <input
+          name='start'
+          type='time'
+          required
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
+        <input
+          name='end'
+          type='time'
+          required
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
+        <input
+          name='location'
+          placeholder='Location'
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
+        <input
+          name='kind'
+          placeholder='Type'
+          className='rounded-lg border border-gray-200 px-3 py-2'
+        />
         <Button type='submit'>Save</Button>
       </form>
       <Button onClick={() => onNavigate('calendar')}>Back</Button>
