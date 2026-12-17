@@ -8,10 +8,10 @@ export function Segment({ selected, ...props }: SegmentProps) {
   return (
     <button
       type='button'
-      className={`cursor-pointer rounded-lg px-3 py-1.5 text-label-button transition-colors ${
+      className={`cursor-pointer rounded-xl px-3 py-1.5 text-label-button transition-colors ${
         selected
-          ? 'border border-border-default bg-bg-default text-content-primary'
-          : 'border border-transparent text-content-tertiary hover:bg-state-hover hover:text-content-primary'
+          ? 'bg-bg-default text-content-primary'
+          : 'text-content-tertiary hover:bg-state-hover hover:text-content-primary'
       }`}
       {...props}
     />
