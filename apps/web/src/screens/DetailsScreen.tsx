@@ -18,7 +18,7 @@ export function DetailsScreen({ selectedId, onNavigate }: ScreenProps) {
           <p>{event.kind}</p>
         </div>
       )}
-      <Button onClick={() => onNavigate('calendar')}>Wróć</Button>
+      <Button onClick={() => onNavigate('calendar')}>Back</Button>
     </main>
   )
 }
